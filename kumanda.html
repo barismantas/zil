@@ -13,7 +13,8 @@ let K="";try{K=localStorage.kod||""}catch(e){}
 function kod(z){const v=(prompt("Telefon kodu (bilgisayardaki konu.txt)")||"").trim().toLowerCase();if(v){try{localStorage.kod=v}catch(e){}location.reload()}}
 if(!K){kod();throw 0}
 const U="https://ntfy.sh/zil-"+K;
-const gonder=c=>fetch(U+"-k/publish?message="+encodeURIComponent(c),{cache:"no-store",referrerPolicy:"no-referrer"}).then(r=>{d.textContent=r.ok?"Gönderildi: "+c+" (durum "+r.status+") — bilgisayar bekleniyor…":"ntfy reddetti: durum "+r.status}).catch(e=>{d.textContent="Gönderilemedi: "+e.message});
+const fr=document.createElement("iframe");fr.hidden=true;fr.referrerPolicy="no-referrer";document.body.appendChild(fr);
+const gonder=c=>{fr.src=U+"-k/publish?message="+encodeURIComponent(c)+"&_="+Date.now();d.textContent="Gönderildi: "+c+" — bilgisayar bekleniyor…"};
 const B={student:"Öğrenci zili",teacher:"Öğretmen zili",end:"Bitiş zili",anons:"Anons",silence:"Saygı duruşu",anthem:"İstiklal Marşı",siren:"Siren",auto:"Otomatik zil",muzik:"Müzik",next:"Sonraki şarkı",stop:"Çalanı durdur"};
 for(const k in B){const b=document.createElement("button");b.id=k;b.textContent=B[k];if(k==="stop")b.className="w";
 b.onclick=()=>{if(k==="siren"&&!confirm("Siren çalsın mı?"))return;gonder(k);bekle()};g.appendChild(b)}
